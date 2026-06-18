@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>استمارة تعويض الضمان الصحي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f2f6fb;
+            color: #111;
+            overflow-x: auto;
+        }
+
+        .home {
+            min-height: 100vh;
+            background: #063d75;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .home-card {
+            width: 520px;
+            max-width: 92vw;
+            min-height: 620px;
+            background: #f7fbff;
+            border: 2px solid #0b4d88;
+            border-radius: 30px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0,0,0,.18);
+        }
+
+        .home-top {
+            height: 95px;
+            background: #003b7a;
+        }
+
+        .home-logo {
+            width: 185px;
+            height: 155px;
+            object-fit: contain;
+            margin-top: 28px;
+        }
+
+        .home-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: #003b7a;
+            line-height: 1.35;
+            margin: 20px 0 16px;
+        }
+
+        .enter-text {
+            color: #16803a;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .enter-btn {
+            border: 0;
+            background: #00508f;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 15px 80px;
+            border-radius: 35px;
+            cursor: pointer;
+        }
+
+        .enter-btn:hover { background: #16803a; }
+
+        .app { display: none; }
+
+        header {
+            background: #003b7a;
+            color: #fff;
+            height: 95px;
+            position: relative;
+            width: 1900px;
+            min-width: 1900px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin: 0;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 24px;
+            text-align: center;
+        }
+
+        header img {
+            position: absolute;
+            left: 1770px;
+            top: 7px;
+            width: 110px;
+            height: 82px;
+            object-fit: contain;
+            background: white;
+        }
+
+        .container {
+            width: 1900px;
+            min-width: 1900px;
+            padding: 18px;
+            direction: rtl;
+        }
+
+        .section-row {
+            width: 1850px;
+            height: 45px;
+            position: relative;
+            margin-top: 12px;
+        }
+
+        .section-title {
+            position: absolute;
+            right: 6px;
+            top: 0;
+            width: 300px;
+            height: 40px;
+            background: #003b7a;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding-top: 8px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .box {
+            width: 1850px;
+            background: #f7fbff;
+            border: 1px solid #0b5c99;
+            position: relative;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .employee-box { height: 165px; }
+        .request-box { height: 72px; }
+        .review-box { height: 260px; }
+
+        label {
+            position: absolute;
+            font-size: 18px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        input, select {
+            position: absolute;
+            border: 1px solid #777;
+            background: #f7f9fb;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 12px;
+            text-align: right;
+            direction: rtl;
+            padding: 3px 8px;
+            height: 30px;
+        }
+
+        select {
+            height: 36px;
+        }
+
+        .cell-head {
+            position: absolute;
+            background: #003b7a;
+            color: white;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            border-left: 1px solid #f7fbff;
+        }
+
+        .row-number {
+            position: absolute;
+            background: #003b7a;
+            color: white;
+            width: 55px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .review-box input {
+            height: 24px;
+            font-size: 11px;
+        }
+
+        .review-box select {
+            height: 34px;
+            font-size: 11px;
+        }
+
+        .buttons {
+            width: 1850px;
+            height: 90px;
+            position: relative;
+            background: white;
+            margin-top: 20px;
+        }
+
+        .btn {
+            position: absolute;
+            width: 240px;
+            height: 54px;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            font-size: 21px;
+            font-weight: bold;
+            cursor: pointer;
+            top: 15px;
+        }
+
+        .btn-red { background: #d82424; left: 300px; }
+        .btn-green { background: #16803a; left: 620px; }
+        .btn-blue { background: #004b87; left: 940px; }
+
+        .msg {
+            width: 1850px;
+            background: #fff5d6;
+            border: 1px solid #e2c76d;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .home-title { font-size: 34px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="home" id="home">
+    <div class="home-card">
+        <div class="home-top"></div>
+        <img class="home-logo" src="{{ url_for('static', filename='logo.png') }}" onerror="this.style.display='none'">
+        <div class="home-title">استمارة تعويض<br>الضمان الصحي</div>
+        <div class="enter-text">اضغط للدخول</div>
+        <button class="enter-btn" onclick="openForm()">دخول</button>
+    </div>
+</div>
+
+<div class="app" id="app">
+    <header>
+        <h1>استمارة طلب التعويض للموظفين</h1>
+        <img src="{{ url_for('static', filename='logo.png') }}" onerror="this.style.display='none'">
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="msg">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/generate">
+
+            <div class="section-row">
+                <div class="section-title">بيانات الموظف</div>
+            </div>
+
+            <div class="box employee-box">
+                <label style="left:1850px; top:32px; transform:translateX(-100%);">اسم الموظف :</label>
+                <input name="name" style="left:1520px; top:20px; width:170px; height:30px;" placeholder="اكتب اسم الموظف">
+
+                <label style="left:1850px; top:80px; transform:translateX(-100%);">الرقم الوظيفي :</label>
+                <input name="emp" style="left:1520px; top:70px; width:170px; height:30px;" placeholder="اكتب الرقم الوظيفي">
+
+                <label style="left:1850px; top:130px; transform:translateX(-100%);">رقم الهاتف :</label>
+                <input name="phone" style="left:1520px; top:120px; width:170px; height:30px;" placeholder="رقم الهاتف">
+
+                <label style="left:1300px; top:32px; transform:translateX(-100%);">الجنس :</label>
+                <select name="gender" id="gender" style="left:900px; top:16px; width:250px;" onchange="updateMarital()">
+                    <option>اختر الجنس</option>
+                    <option>ذكر</option>
+                    <option>أنثى</option>
+                </select>
+
+                <label style="left:1300px; top:80px; transform:translateX(-100%);">الحالة الزوجية :</label>
+                <select name="marital" id="marital" style="left:900px; top:66px; width:250px;">
+                    <option>اختر الحالة</option>
+                    <option>أعزب</option>
+                    <option>متزوج</option>
+                    <option>مطلق</option>
+                    <option>أرمل</option>
+                </select>
+
+                <label style="left:1300px; top:130px; transform:translateX(-100%);">الهيأة / القسم :</label>
+                <input name="section" style="left:900px; top:120px; width:250px; height:30px;" placeholder="الهيأة / القسم">
+
+                <label style="left:650px; top:32px; transform:translateX(-100%);">تاريخ تقديم الطلب :</label>
+                <input name="date" style="left:290px; top:20px; width:190px; height:30px;" value="{{ today }}">
+
+                <label style="left:650px; top:80px; transform:translateX(-100%);">عدد المراجعات :</label>
+                <select name="review_count" style="left:230px; top:60px; width:250px;">
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option selected>4</option>
+                </select>
+            </div>
+
+            <div class="section-row">
+                <div class="section-title">بيانات الطلب</div>
+            </div>
+
+            <div class="box request-box">
+                <label style="left:1700px; top:36px; transform:translateX(-100%);">الشهر :</label>
+                <input name="month" style="left:1450px; top:28px; width:170px; height:26px;" placeholder="الشهر">
+
+                <label style="left:1200px; top:36px; transform:translateX(-100%);">رقم الظرف :</label>
+                <input name="envelope" style="left:910px; top:28px; width:170px; height:26px;" placeholder="رقم الظرف">
+
+                <label style="left:620px; top:36px; transform:translateX(-100%);">التسلسل :</label>
+                <input name="serial" style="left:340px; top:28px; width:170px; height:26px;" placeholder="التسلسل">
+            </div>
+
+            <div class="section-row">
+                <div class="section-title">تفاصيل المراجعات الطبية</div>
+            </div>
+
+            <div class="box review-box">
+                {% set columns = [
+                    ("ت",55), ("اسم المنتفع",170), ("تاريخ المراجعة",130), ("أجور الطبيب",120),
+                    ("نوع الإجراء الطبي",145), ("المبلغ (دينار)",95),
+                    ("نوع الإجراء الطبي",145), ("المبلغ (دينار)",95),
+                    ("نوع الإجراء الطبي",145), ("المبلغ (دينار)",95),
+                    ("نوع الإجراء الطبي",145), ("المبلغ (دينار)",95)
+                ] %}
+                {% set start = 1850 %}
+                {% set ns = namespace(x=start) %}
+                {% for title,width in columns %}
+                    {% set ns.x = ns.x - width %}
+                    <div class="cell-head" style="left:{{ ns.x }}px; top:5px; width:{{ width }}px;">{{ title }}</div>
+                {% endfor %}
+
+                {% for i in range(1,5) %}
+                    {% set y = 45 + (i-1)*48 %}
+                    {% set ns = namespace(x=start) %}
+
+                    {% set ns.x = ns.x - 55 %}
+                    <div class="row-number" style="left:{{ ns.x }}px; top:{{ y }}px;">{{ i }}</div>
+
+                    {% set ns.x = ns.x - 170 %}
+                    <input name="ben_{{ i }}" style="left:{{ ns.x + 5 }}px; top:{{ y + 10 }}px; width:160px;" placeholder="اسم المنتفع">
+
+                    {% set ns.x = ns.x - 130 %}
+                    <input name="date_{{ i }}" style="left:{{ ns.x + 5 }}px; top:{{ y + 10 }}px; width:120px;" placeholder="yyyy-mm-dd">
+
+                    {% set ns.x = ns.x - 120 %}
+                    <input name="doctor_fee_{{ i }}" style="left:{{ ns.x + 5 }}px; top:{{ y + 10 }}px; width:110px;" placeholder="أجور الطبيب">
+
+                    {% for j in range(1,5) %}
+                        {% set ns.x = ns.x - 145 %}
+                        <select name="proc_{{ i }}_{{ j }}"
+        dir="rtl"
+        style="
+            left:{{ ns.x + 4 }}px;
+            top:{{ y + 5 }}px;
+            width:138px;
+            direction:rtl;
+            text-align:right;
+            unicode-bidi:plaintext;
+        ">
+    <option value="">اختر نوع الإجراء</option>
+
+    <option value="العلاجات (الأدوية)">العلاجات (الأدوية)</option>
+    <option value="الرنين والمفراس والايكو">الرنين والمفراس والايكو</option>
+    <option value="تخطيط القلب">تخطيط القلب</option>
+    <option value="تحاليل مختبرية">تحاليل مختبرية</option>
+    <option value="نظارات طبية">نظارات طبية</option>
+    <option value="أشعة وسونار">أشعة وسونار</option>
+    <option value="معالجة الأسنان">معالجة الأسنان</option>
+    <option value="العمليات فوق الكبرى">العمليات فوق الكبرى</option>
+    <option value="العمليات الكبرى">العمليات الكبرى</option>
+    <option value="العمليات الوسطى">العمليات الوسطى</option>
+    <option value="العمليات الصغرى">العمليات الصغرى</option>
+    <option value="أمراض مستعصية">أمراض مستعصية</option>
+</select>
+
+                        {% set ns.x = ns.x - 95 %}
+                        <input name="amount_{{ i }}_{{ j }}" style="left:{{ ns.x + 5 }}px; top:{{ y + 10 }}px; width:85px;" placeholder="المبلغ">
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+            <div class="buttons">
+                <button type="reset" class="btn btn-red">تفريغ الحقول</button>
+                <button type="submit" class="btn btn-green">حفظ كـ PDF</button>
+                <button type="submit" class="btn btn-blue">طباعة</button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script>
+    function openForm() {
+        document.getElementById("home").style.display = "none";
+        document.getElementById("app").style.display = "block";
+    }
+
+    function updateMarital() {
+        const gender = document.getElementById("gender").value;
+        const marital = document.getElementById("marital");
+        marital.innerHTML = "";
+
+        let opts = [];
+        if (gender === "ذكر") {
+            opts = ["أعزب", "متزوج", "مطلق", "أرمل"];
+        } else if (gender === "أنثى") {
+            opts = ["عزباء", "متزوجة", "مطلقة", "أرملة"];
+        } else {
+            opts = ["اختر الحالة"];
+        }
+
+        for (const item of opts) {
+            const opt = document.createElement("option");
+            opt.textContent = item;
+            marital.appendChild(opt);
+        }
+    }
+</script>
+
+</body>
+</html>
